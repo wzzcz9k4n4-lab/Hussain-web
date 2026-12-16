@@ -37,14 +37,6 @@ section p{color:var(--muted);max-width:36em}
 .card h3{font-size:1.08rem;margin-bottom:4px}
 .card p{font-size:.96rem}
 .ico{font-size:1.5rem;margin-bottom:6px}
-.goal{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
-.score{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
-.score strong{font-size:3.4rem;line-height:1;color:var(--accent)}
-.score span{color:var(--muted)}
-.bar{height:10px;background:var(--accent-soft);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1.4s ease}
-.goal ul{margin:18px 0 0;padding-inline-start:22px;color:var(--muted);font-size:1rem}
-.goal li{margin:4px 0}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
 .link{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--text);text-decoration:none;transition:transform .2s,border-color .2s}
 .link:hover{transform:translateY(-2px);border-color:var(--accent)}
@@ -57,13 +49,13 @@ footer{max-width:720px;margin:30px auto 0;padding:26px 22px 50px;border-top:1px 
 </head>
 <body>
 
-<nav><div><b>حسين</b><ul><li><a href="#about">عني</a></li><li><a href="#goal">هدفي</a></li><li><a href="#contact">تواصل</a></li></ul></div></nav>
+<nav><div><b>حسين</b><ul><li><a href="#about">عني</a></li><li><a href="#contact">تواصل</a></li></ul></div></nav>
 
 <header>
 <p class="hi">أهلاً، أنا</p>
 <h1>حسين</h1>
-<p class="lead">طالب ثانوي أحب الكمبيوتر، وأشتغل بجد عشان أحقق الدرجة الكاملة في اختبار القدرات.</p>
-<div class="tags"><span class="tag">طالب</span><span class="tag">محب للكمبيوتر</span><span class="tag">أطمح لـ 100</span></div>
+<p class="lead">طالب ثانوي أحب الكمبيوتر، وأحب أتعلم أشياء جديدة وأتطور كل يوم.</p>
+<div class="tags"><span class="tag">طالب</span><span class="tag">محب للكمبيوتر</span></div>
 </header>
 
 <section id="about">
@@ -73,19 +65,6 @@ footer{max-width:720px;margin:30px auto 0;padding:26px 22px 50px;border-top:1px 
 <div class="card"><div class="ico">💻</div><h3>الكمبيوتر</h3><p>أحب أجرب وأكتشف وأسوي أي شي عليه.</p></div>
 <div class="card"><div class="ico">📚</div><h3>الدراسة</h3><p>أذاكر بجد وأحاول أتحسن كل يوم.</p></div>
 <div class="card"><div class="ico">🗣️</div><h3>الإنجليزي</h3><p>مستواي فيه لسه مو قوي، بس أحاول أتطور كل يوم.</p></div>
-</div>
-</section>
-
-<section id="goal">
-<h2>هدفي</h2>
-<div class="goal">
-<div class="score"><strong>100</strong><span>في اختبار القدرات</span></div>
-<div class="bar"><i id="fill"></i></div>
-<ul>
-<li>أتدرب شوي كل يوم</li>
-<li>أراجع أخطائي وأتعلم منها</li>
-<li>أهدأ وأكمل بدون ما أوقف</li>
-</ul>
 </div>
 </section>
 
@@ -104,7 +83,6 @@ footer{max-width:720px;margin:30px auto 0;padding:26px 22px 50px;border-top:1px 
 
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
-setTimeout(()=>{document.getElementById('fill').style.width='100%'},300);
 </script>
 </body>
 </html>
