@@ -1,61 +1,110 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>هدوي | الموقع الرسمي</title>
+<title>حسين – موقعي الشخصي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233d7a6e'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3Eح%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#f7f3e9;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at top,#302515,#111 45%,#070707);padding:28px 16px;display:flex;justify-content:center;align-items:center}
-.wrap{width:min(760px,100%)}
-header{text-align:center;padding:42px 20px 30px}
-.eyebrow{color:#d8b56a;letter-spacing:3px;font-size:12px}
-h1{font-size:clamp(34px,8vw,64px);margin:14px 0}
-h1 span{color:#d8b56a}
-.subtitle{color:#aaa;line-height:1.9}
-.panel{background:linear-gradient(145deg,#ffffff12,#ffffff06);border:1px solid #d8b56a55;border-radius:22px;padding:25px;margin:16px 0;box-shadow:0 18px 55px #0008}
-h2{color:#d8b56a;font-size:18px;margin:0 0 14px}
-p{color:#d0cbc0;line-height:2}
-.game{display:inline-block;border:1px solid #705a32;background:#211b11;color:#f2d99e;border-radius:999px;padding:10px 18px}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.link{display:block;text-align:center;text-decoration:none;color:#f8e8c2;border:1px solid #d8b56a80;border-radius:14px;padding:14px;background:linear-gradient(135deg,#292115,#15120d);transition:.2s}
-.link:hover{transform:translateY(-3px);background:#382b17}
-footer{text-align:center;color:#777;font-size:12px;padding:25px}
+:root{--bg:#f6f7f4;--card:#ffffff;--text:#1f2a2e;--muted:#5f6b70;--accent:#3d7a6e;--accent-soft:#e1efeb;--line:#e3e6e1}
+@media (prefers-color-scheme:dark){:root{--bg:#141a1c;--card:#1c2427;--text:#e8eeee;--muted:#9aa8ab;--accent:#7cc4b4;--accent-soft:#223833;--line:#2a3538}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-font-smoothing:antialiased}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav div{max-width:720px;margin:auto;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+nav b{font-weight:700;font-size:1.1rem}
+nav ul{list-style:none;display:flex;gap:18px;padding:0;font-size:.95rem}
+nav a{color:var(--muted);text-decoration:none;transition:color .2s}
+nav a:hover{color:var(--accent)}
+header{max-width:720px;margin:auto;padding:80px 22px 52px}
+.hi{color:var(--accent);font-weight:700;font-size:1.05rem;margin-bottom:6px}
+h1{font-size:clamp(2.8rem,11vw,4.2rem);line-height:1.2;font-weight:700}
+.lead{margin-top:16px;font-size:1.15rem;color:var(--muted);max-width:30em}
+.tags{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:var(--accent-soft);color:var(--accent);padding:6px 16px;border-radius:99px;font-size:.92rem;font-weight:500}
+section{max-width:720px;margin:auto;padding:34px 22px}
+h2{font-size:1.55rem;font-weight:700;margin-bottom:14px}
+h2::after{content:"";display:block;width:36px;height:3px;background:var(--accent);border-radius:3px;margin-top:6px}
+section p{color:var(--muted);max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card h3{font-size:1.08rem;margin-bottom:4px}
+.card p{font-size:.96rem}
+.ico{font-size:1.5rem;margin-bottom:6px}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.score{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.score strong{font-size:3.4rem;line-height:1;color:var(--accent)}
+.score span{color:var(--muted)}
+.bar{height:10px;background:var(--accent-soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1.4s ease}
+.goal ul{margin:18px 0 0;padding-inline-start:22px;color:var(--muted);font-size:1rem}
+.goal li{margin:4px 0}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.link{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--text);text-decoration:none;transition:transform .2s,border-color .2s}
+.link:hover{transform:translateY(-2px);border-color:var(--accent)}
+.link .ico{margin:0;font-size:1.5rem}
+.link small{display:block;color:var(--muted);font-size:.88rem;word-break:break-all;text-align:start}
+.link b{font-weight:700}
+.link.wide{grid-column:1/-1}
+footer{max-width:720px;margin:30px auto 0;padding:26px 22px 50px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;text-align:center}
 </style>
 </head>
 <body>
-<main class="wrap">
+
+<nav><div><b>حسين</b><ul><li><a href="#about">عني</a></li><li><a href="#goal">هدفي</a></li><li><a href="#contact">تواصل</a></li></ul></div></nav>
 
 <header>
-<div class="eyebrow">WELCOME YA AKH KALB</div>
-<h1>منور يا <span>أخ كلب</span></h1>
-<div class="subtitle">هلا فيك أخ كلب، كيفك؟ عساك بخير يا أخ كلب!</div>
+<p class="hi">أهلاً، أنا</p>
+<h1>حسين</h1>
+<p class="lead">طالب ثانوي أحب الكمبيوتر، وأشتغل بجد عشان أحقق الدرجة الكاملة في اختبار القدرات.</p>
+<div class="tags"><span class="tag">طالب</span><span class="tag">محب للكمبيوتر</span><span class="tag">أطمح لـ 100</span></div>
 </header>
 
-<section class="panel">
-<h2>من أنا يا أخ كلب؟</h2>
-<p>هلا والله يا أخ كلب! أنا هدوي، وهذا موقعي يا أخ كلب. نورت الموقع يا كلب!</p>
-</section>
-
-<section class="panel">
-<h2>ألعابي يا أخ كلب</h2>
-<span class="game">Rob Run يا أخ كلب</span>
-</section>
-
-<section class="panel">
-<h2>تواصل اجتماعي يا أخ كلب</h2>
-<p>كلب كلب كلب! تفضل حساباتي يا أخ كلب.</p>
-<div class="links">
-<a class="link" href="https://www.tiktok.com/@..9z7p" target="_blank" rel="noopener">TikTok يا أخ كلب · @..9z7p</a>
-<a class="link" href="https://www.snapchat.com/add/crazyhussain2" target="_blank" rel="noopener">Snapchat يا أخ كلب · crazyhussain2</a>
-<a class="link" href="https://discord.com/users/1167763836137386004" target="_blank" rel="noopener">Discord يا أخ كلب · 3zl2</a>
+<section id="about">
+<h2>عني</h2>
+<p>أنا طالب في المرحلة الثانوية، وأحب أسوي أي شي بالكمبيوتر. أحب أتعلم أشياء جديدة وأجربها وأتطور خطوة خطوة. وكمان أتدرب على الإنجليزي كل يوم عشان أتحدث بطلاقة أكثر.</p>
+<div class="grid">
+<div class="card"><div class="ico">💻</div><h3>الكمبيوتر</h3><p>أحب أجرب وأكتشف وأسوي أي شي عليه.</p></div>
+<div class="card"><div class="ico">📚</div><h3>الدراسة</h3><p>أذاكر بجد وأحاول أتحسن كل يوم.</p></div>
+<div class="card"><div class="ico">🗣️</div><h3>الإنجليزي</h3><p>مستواي فيه لسه مو قوي، بس أحاول أتطور كل يوم.</p></div>
 </div>
 </section>
 
-<footer>© هدوي يا أخ كلب · جميع الحقوق محفوظة يا كلب</footer>
+<section id="goal">
+<h2>هدفي</h2>
+<div class="goal">
+<div class="score"><strong>100</strong><span>في اختبار القدرات</span></div>
+<div class="bar"><i id="fill"></i></div>
+<ul>
+<li>أتدرب شوي كل يوم</li>
+<li>أراجع أخطائي وأتعلم منها</li>
+<li>أهدأ وأكمل بدون ما أوقف</li>
+</ul>
+</div>
+</section>
 
-</main>
+<section id="contact">
+<h2>تواصل معي</h2>
+<p>تبي تسلم علي؟ تلقاني هنا:</p>
+<div class="links">
+<a class="link wide" href="mailto:Hussain.muh2023@gmail.com"><span class="ico">✉️</span><span><b>الإيميل</b><small class="ltr">Hussain.muh2023@gmail.com</small></span></a>
+<a class="link" href="https://www.snapchat.com/add/crazyhussain2"><span class="ico">👻</span><span><b>سناب شات</b><small class="ltr">crazyhussain2</small></span></a>
+<a class="link" href="https://www.tiktok.com/@..9z7p"><span class="ico">🎵</span><span><b>تيك توك</b><small class="ltr">@..9z7p</small></span></a>
+<a class="link" href="https://discord.com/users/1167763836137386004"><span class="ico">🎮</span><span><b>ديسكورد</b><small class="ltr">3zl2</small></span></a>
+</div>
+</section>
+
+<footer>© <span id="y">2026</span> حسين</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+setTimeout(()=>{document.getElementById('fill').style.width='100%'},300);
+</script>
 </body>
 </html>
